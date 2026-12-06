@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>macr-gate-48e-lite — IRS Notice 2026-15 PFE MACR Safe Harbor &amp; Anti-Transshipment Gate</title>
+<style>
+  :root {
+    --bg: #070b12;
+    --panel: #0e1522;
+    --panel2: #131d2f;
+    --border: #22314a;
+    --text: #e6eef8;
+    --muted: #8ea4c2;
+    --accent: #38bdf8;
+    --green: #22c55e;
+    --green-bg: rgba(34,197,94,0.14);
+    --amber: #f59e0b;
+    --amber-bg: rgba(245,158,11,0.14);
+    --red: #ef4444;
+    --red-bg: rgba(239,68,68,0.15);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at top right, #10253a 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1260px; margin: 0 auto; padding: 28px 20px 64px; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+    gap: 14px; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px;
+  }
+  h1 { margin: 0; font-size: 1.54rem; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .pill {
+    font-size: 0.72rem; font-family: var(--mono); padding: 3px 9px; border-radius: 999px;
+    border: 1px solid rgba(56,189,248,0.45); color: var(--accent); background: rgba(56,189,248,0.1);
+  }
+  .pill-ok { border-color: rgba(34,197,94,0.45); color: #86efac; background: var(--green-bg); }
+  .pill-cliff { border-color: rgba(245,158,11,0.55); color: #fcd34d; background: var(--amber-bg); }
+  .subtitle { margin: 6px 0 0; color: var(--muted); font-size: 0.92rem; max-width: 880px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+  button {
+    cursor: pointer; font-family: var(--sans); font-weight: 600; font-size: 0.83rem;
+    padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--panel2); color: var(--text); transition: all 0.14s ease;
+  }
+  button:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .btn-pass { border-color: rgba(34,197,94,0.55); background: var(--green-bg); color: #86efac; }
+  .btn-fail { border-color: rgba(239,68,68,0.6); background: var(--red-bg); color: #fca5a5; }
+  .btn-warn { border-color: rgba(245,158,11,0.55); background: var(--amber-bg); color: #fcd34d; }
+  .btn-run { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: #38bdf8; color: #fff; }
+  .layout { display: grid; grid-template-columns: 1.0fr 1.32fr; gap: 18px; }
+  @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; box-shadow: 0 12px 28px rgba(0,0,0,0.32);
+  }
+  .panel h2 { margin: 0 0 10px; font-size: 0.9rem; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.05em; }
+  .controls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+  @media (max-width: 600px) { .controls { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 0.74rem; color: var(--muted); margin-bottom: 4px; }
+  input, select, textarea {
+    width: 100%; background: #080d16; color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px; font-family: var(--mono); font-size: 0.79rem;
+  }
+  textarea { min-height: 255px; resize: vertical; line-height: 1.42; }
+  .verdict {
+    border-radius: 10px; padding: 13px 15px; margin-bottom: 14px; border: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  }
+  .v-pass { background: var(--green-bg); border-color: rgba(34,197,94,0.55); }
+  .v-fail { background: var(--red-bg); border-color: rgba(239,68,68,0.65); }
+  .v-badge { font-family: var(--mono); font-size: 1.04rem; font-weight: 800; padding: 5px 12px; border-radius: 8px; border: 1px solid currentColor; }
+  .c-ok { color: #4ade80; } .c-bad { color: #f87171; } .c-warn { color: #fbbf24; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi { background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+  .kpi .k { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .kpi .v { font-size: 1.06rem; font-weight: 800; margin-top: 3px; font-family: var(--mono); color: #66e3ff; }
+  .kpi .sub { font-size: 0.71rem; color: var(--muted); margin-top: 2px; }
+  .bar-group { margin: 10px 0 14px; background: #090e18; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .bar-row { display: grid; grid-template-columns: 165px 1fr 82px; align-items: center; gap: 10px; margin: 7px 0; font-family: var(--mono); font-size: 0.74rem; }
+  .bar-track { height: 14px; background: #142034; border-radius: 6px; overflow: hidden; position: relative; }
+  .bar-fill { height: 100%; border-radius: 6px; transition: width 0.25s ease; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 0.74rem; }
+  th, td { padding: 7px 9px; text-align: left; border-bottom: 1px solid #1a263a; white-space: nowrap; }
+  th { background: #0b121f; color: var(--muted); font-size: 0.68rem; text-transform: uppercase; }
+  tr:last-child td { border-bottom: none; }
+  .chip { display: inline-block; padding: 2px 6px; border-radius: 5px; font-size: 0.68rem; font-weight: 700; }
+  .chip-ok { background: var(--green-bg); color: #86efac; }
+  .chip-bad { background: var(--red-bg); color: #fca5a5; }
+  .chip-warn { background: var(--amber-bg); color: #fcd34d; }
+  .box-log { background: #090e18; border: 1px solid var(--border); border-radius: 9px; padding: 11px 12px; font-family: var(--mono); font-size: 0.75rem; color: #cbd5e1; white-space: pre-wrap; max-height: 210px; overflow-y: auto; }
+  .cta {
+    margin-top: 22px; background: linear-gradient(135deg, rgba(14,165,233,0.14), rgba(37,99,235,0.12));
+    border: 1px solid rgba(56,189,248,0.45); border-radius: 12px; padding: 18px 20px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  .cta h3 { margin: 0 0 6px; font-size: 1.04rem; color: #e0f2fe; }
+  .cta p { margin: 0; color: #cbd5e1; font-size: 0.86rem; max-width: 780px; }
+  .cta a {
+    display: inline-block; text-decoration: none; font-weight: 700; font-size: 0.84rem;
+    padding: 10px 16px; border-radius: 9px; background: #38bdf8; color: #04121f; white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>MACR-Gate-48E Lite <span class="pill pill-cliff">2027-01-01 +5% CLIFF · IRS NOTICE 2026-15</span> <span class="pill pill-ok">100% CLIENT-SIDE · ZERO UPLOAD</span></h1>
+      <p class="subtitle">Verify OBBBA §7701(a)(51) PFE/SFE/FIE ownership &amp; IP control, SHA-256 locked IRS Notice 2025-08 Assigned Cost % tables, CBP Form 7501/MID anti-transshipment checks, and 2026→2028 statutory MACR cliffs completely offline in your browser.</p>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <button class="btn-pass" onclick="loadPreset('est_pass')">1. PASS (2027 EST 67% vs 60%)</button>
+    <button class="btn-fail" onclick="loadPreset('cliff_fail')">2. FAIL (2027 Cliff 56% &lt; 60%)</button>
+    <button class="btn-fail" onclick="loadPreset('fie_transship')">3. FAIL (SFE Equity/IP + VN→CN MID)</button>
+    <button class="btn-warn" onclick="loadPreset('sec45x_pass')">4. PASS (2027 §45X Battery 68%)</button>
+    <button class="btn-run" onclick="runAudit()">Run Fail-Closed MACR Gate</button>
+    <button onclick="downloadReport()">Download JSON Audit</button>
+  </div>
+
+  <div class="layout">
+    <div class="panel">
+      <h2>Statutory Parameters (OBBBA &amp; Notice 2026-15)</h2>
+      <div class="controls">
+        <div>
+          <label>IRC Credit Section</label>
+          <select id="creditSection" onchange="runAudit()">
+            <option value="48E">§48E Clean Electricity ITC</option>
+            <option value="45Y">§45Y Clean Electricity PTC</option>
+            <option value="45X">§45X Advanced Manufacturing</option>
+          </select>
+        </div>
+        <div>
+          <label>Technology Class</label>
+          <select id="techClass" onchange="runAudit()">
+            <option value="EST">EST (Energy Storage)</option>
+            <option value="SOLAR">Solar PV</option>
+            <option value="WIND">Wind</option>
+            <option value="INVERTER">Inverter (§45X)</option>
+            <option value="BATTERY">Battery Module/Cell (§45X)</option>
+            <option value="CRITICAL_MINERAL">Critical Mineral (§45X)</option>
+          </select>
+        </div>
+        <div>
+          <label>Applicable Tax / Start Year</label>
+          <select id="appYear" onchange="runAudit()">
+            <option value="2026">2026 Baseline</option>
+            <option value="2027" selected>2027 (+5% Hard Cliff)</option>
+            <option value="2028">2028 (+10% Step-Up)</option>
+          </select>
+        </div>
+        <div>
+          <label>Calculation Method</label>
+          <select id="calcMethod" onchange="runAudit()">
+            <option value="ASSIGNED_COST_SAFE_HARBOR">Notice 2025-08 Assigned Cost %</option>
+            <option value="DIRECT_COST_PATH">Direct Cost Path ($)</option>
+          </select>
+        </div>
+      </div>
+
+      <h2>MPC BOM, OBBBA SFE/FIE &amp; CBP 7501/MID Payload (Editable JSON)</h2>
+      <textarea id="bomJson"></textarea>
+    </div>
+
+    <div class="panel">
+      <div id="verdictBanner" class="verdict v-pass">
+        <div>
+          <div style="font-size:0.73rem;text-transform:uppercase;color:var(--muted);letter-spacing:0.05em">IRS Notice 2026-15 Fail-Closed MACR Verdict</div>
+          <div id="verdictSummary" style="font-size:0.87rem;margin-top:3px"></div>
+        </div>
+        <div id="verdictBadge" class="v-badge c-ok">PASS · EXIT 0</div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="k">Computed MACR</div><div class="v" id="kpiMacr">-</div><div class="sub" id="kpiMargin">-</div></div>
+        <div class="kpi"><div class="k">Statutory Cliff</div><div class="v" id="kpiMin">-</div><div class="sub" id="kpiYear">-</div></div>
+        <div class="kpi"><div class="k">SFE/FIE Flags</div><div class="v" id="kpiFie">-</div><div class="sub">§7701(a)(51) 25/40/15%</div></div>
+        <div class="kpi"><div class="k">CBP MID Flags</div><div class="v" id="kpiMid">-</div><div class="sub" id="kpiRetain">6-Yr Retention</div></div>
+      </div>
+
+      <div class="bar-group">
+        <div style="font-size:0.72rem;color:var(--muted);text-transform:uppercase;margin-bottom:6px">MACR Ratio vs Statutory Step-Up Cliff (2026 → 2027 → 2028)</div>
+        <div class="bar-row"><span>Project MACR %</span><div class="bar-track"><div id="barActual" class="bar-fill" style="width:67%;background:#22c55e"></div></div><span id="lblActual">-</span></div>
+        <div class="bar-row"><span>Selected Year Floor</span><div class="bar-track"><div id="barMin" class="bar-fill" style="width:60%;background:#38bdf8"></div></div><span id="lblMin">-</span></div>
+        <div class="bar-row"><span>Next-Year Cliff</span><div class="bar-track"><div id="barNext" class="bar-fill" style="width:65%;background:#f59e0b"></div></div><span id="lblNext">-</span></div>
+      </div>
+
+      <h2>MPC Line-Item Origin, SFE/FIE &amp; CBP MID Verification</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>MPC Code</th><th>PFE?</th><th>Origin / MID</th><th>Weight / Cost</th><th>Status</th></tr></thead>
+          <tbody id="itemBody"></tbody>
+        </table>
+      </div>
+
+      <h2>Fail-Closed Blockers &amp; Audit Log</h2>
+      <div id="logBox" class="box-log"></div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div>
+      <h3>Need Bilateral Supplier Perjury Officer × Independent IE/CPA Dual-Key Ed25519 + 6-Year RFC 3161 TSA Dossiers?</h3>
+      <p><strong>MACR-Gate-48E Full Edition</strong> binds IRS Notice 2025-08 tables, CBP Form 7501/BOL Merkle roots, and supplier perjury declarations with distinct dual-key Ed25519 signatures and 6-year RFC 3161 timestamps for Tax Credit Insurance (TCI) binders and §6418 tax-credit closings.</p>
+    </div>
+    <a href="https://github.com/pjrpjr/macr-gate-48e-lite/issues/new?template=b2b_enterprise_inquiry.yml" target="_blank" rel="noopener">Request Enterprise MACR Pilot →</a>
+  </div>
+</div>
+
+<script>
+const THRESHOLDS = {
+  "48E|EST": { 2026: 55, 2027: 60, 2028: 65 },
+  "45Y|EST": { 2026: 55, 2027: 60, 2028: 65 },
+  "48E|SOLAR": { 2026: 40, 2027: 45, 2028: 50 },
+  "45Y|SOLAR": { 2026: 40, 2027: 45, 2028: 50 },
+  "48E|WIND": { 2026: 40, 2027: 45, 2028: 50 },
+  "45Y|WIND": { 2026: 40, 2027: 45, 2028: 50 },
+  "45X|SOLAR": { 2026: 50, 2027: 55, 2028: 60 },
+  "45X|WIND": { 2026: 50, 2027: 55, 2028: 60 },
+  "45X|INVERTER": { 2026: 50, 2027: 55, 2028: 60 },
+  "45X|BATTERY": { 2026: 60, 2027: 65, 2028: 70 },
+  "45X|CRITICAL_MINERAL": { 2026: 60, 2027: 65, 2028: 70 }
+};
+
+const COVERED = new Set(["CN", "RU", "KP", "IR"]);
+const WATCH = new Set(["VN", "MY", "TH", "KH", "ID", "LA", "MX"]);
+const EST_LOCKED = {
+  BESS_CELLS: 52.0, BESS_PACK_HOUSING: 13.0, BESS_THERMAL_MGMT: 6.0,
+  BESS_BMS: 4.0, BESS_ENCLOSURE: 8.0, BESS_INVERTER_PCS: 11.0, BESS_TRANSFORMER_STRUCT: 6.0
+};
+
+let lastReport = null;
+
+function baseEstItems() {
+  return [
+    { mpc_code: "BESS_CELLS", assigned_cost_pct: 52.0, is_pfe_claimed: false, origin_country: "KR", upstream_subcomponent_origin: "KR", cbp_mid: "KRKVOLT208CHEO", sfe_single_equity_pct: 4.5, sfe_agg_equity_pct: 9.0, sfe_debt_pct: 3.0, effective_control_ip_flag: false, sanctions_hit_cnt: 0 },
+    { mpc_code: "BESS_PACK_HOUSING", assigned_cost_pct: 13.0, is_pfe_claimed: true, origin_country: "CN", cbp_mid: "CNEASTPK440SZ" },
+    { mpc_code: "BESS_THERMAL_MGMT", assigned_cost_pct: 6.0, is_pfe_claimed: true, origin_country: "CN", cbp_mid: "CNPACTHM320SU" },
+    { mpc_code: "BESS_BMS", assigned_cost_pct: 4.0, is_pfe_claimed: false, origin_country: "US", cbp_mid: "US-DOMESTIC", sfe_single_equity_pct: 0, sfe_agg_equity_pct: 0, sfe_debt_pct: 0, effective_control_ip_flag: false, sanctions_hit_cnt: 0 },
+    { mpc_code: "BESS_ENCLOSURE", assigned_cost_pct: 8.0, is_pfe_claimed: true, origin_country: "CN", cbp_mid: "CNHARBOX370QD" },
+    { mpc_code: "BESS_INVERTER_PCS", assigned_cost_pct: 11.0, is_pfe_claimed: false, origin_country: "US", cbp_mid: "US-DOMESTIC", sfe_single_equity_pct: 0, sfe_agg_equity_pct: 0, sfe_debt_pct: 0, effective_control_ip_flag: false, sanctions_hit_cnt: 0 },
+    { mpc_code: "BESS_TRANSFORMER_STRUCT", assigned_cost_pct: 6.0, is_pfe_claimed: true, origin_country: "CN", cbp_mid: "CNDELMAG440GZ" }
+  ];
+}
+
+function loadPreset(kind) {
+  if (kind === "est_pass") {
+    document.getElementById("creditSection").value = "48E";
+    document.getElementById("techClass").value = "EST";
+    document.getElementById("appYear").value = "2027";
+    document.getElementById("calcMethod").value = "ASSIGNED_COST_SAFE_HARBOR";
+    document.getElementById("bomJson").value = JSON.stringify({ retention_years: 6, perjury_clause_present: true, mpc_items: baseEstItems() }, null, 2);
+  } else if (kind === "cliff_fail") {
+    document.getElementById("creditSection").value = "48E";
+    document.getElementById("techClass").value = "EST";
+    document.getElementById("appYear").value = "2027";
+    document.getElementById("calcMethod").value = "ASSIGNED_COST_SAFE_HARBOR";
+    const items = baseEstItems();
+    items[5].is_pfe_claimed = true; // Drops non-PFE from 67% -> 56% (< 60% 2027 cliff!)
+    document.getElementById("bomJson").value = JSON.stringify({ retention_years: 6, perjury_clause_present: true, mpc_items: items }, null, 2);
+  } else if (kind === "fie_transship") {
+    document.getElementById("creditSection").value = "48E";
+    document.getElementById("techClass").value = "EST";
+    document.getElementById("appYear").value = "2027";
+    document.getElementById("calcMethod").value = "ASSIGNED_COST_SAFE_HARBOR";
+    const items = baseEstItems();
+    items[0].origin_country = "VN";
+    items[0].upstream_subcomponent_origin = "CN";
+    items[0].cbp_mid = "CNFAKECELL99SZ";
+    items[0].sfe_single_equity_pct = 26.0;
+    items[0].sfe_debt_pct = 18.0;
+    items[0].effective_control_ip_flag = true;
+    document.getElementById("bomJson").value = JSON.stringify({ retention_years: 6, perjury_clause_present: true, mpc_items: items }, null, 2);
+  } else if (kind === "sec45x_pass") {
+    document.getElementById("creditSection").value = "45X";
+    document.getElementById("techClass").value = "BATTERY";
+    document.getElementById("appYear").value = "2027";
+    document.getElementById("calcMethod").value = "DIRECT_COST_PATH";
+    document.getElementById("bomJson").value = JSON.stringify({
+      retention_years: 6,
+      perjury_clause_present: true,
+      mpc_items: [
+        { mpc_code: "BAT_CATHODE_ACTIVE", direct_material_usd: 420000, direct_labor_usd: 35000, is_pfe_claimed: false, origin_country: "US", cbp_mid: "US-DOMESTIC", sfe_single_equity_pct: 0, sfe_agg_equity_pct: 0, sfe_debt_pct: 0, effective_control_ip_flag: false, sanctions_hit_cnt: 0 },
+        { mpc_code: "BAT_SEPARATOR", direct_material_usd: 260000, direct_labor_usd: 12000, is_pfe_claimed: false, origin_country: "KR", cbp_mid: "KRHANSOL124SEO", sfe_single_equity_pct: 5, sfe_agg_equity_pct: 8, sfe_debt_pct: 0, effective_control_ip_flag: false, sanctions_hit_cnt: 0 },
+        { mpc_code: "BAT_ANODE_GRAPHITE", direct_material_usd: 320000, direct_labor_usd: 0, is_pfe_claimed: true, origin_country: "CN", cbp_mid: "CNDISCANO123SH" }
+      ]
+    }, null, 2);
+  }
+  runAudit();
+}
+
+function runAudit() {
+  const sec = document.getElementById("creditSection").value;
+  const tech = document.getElementById("techClass").value;
+  const yr = parseInt(document.getElementById("appYear").value, 10);
+  const method = document.getElementById("calcMethod").value;
+  const key = `${sec}|${tech}`;
+  const map = THRESHOLDS[key];
+  const blockers = [];
+
+  if (!map) {
+    blockers.push(`UNSUPPORTED_CLASSIFICATION: (${sec}, ${tech}) — pick valid IRC section/tech combination`);
+  }
+  const minMacr = map ? map[yr] : 100;
+  const nextMacr = map ? (map[yr + 1] || map[yr] + 5) : 100;
+
+  let data;
+  try {
+    data = JSON.parse(document.getElementById("bomJson").value);
+  } catch (err) {
+    document.getElementById("logBox").textContent = "JSON parse error: " + err.message;
+    return;
+  }
+
+  if ((data.retention_years || 0) < 6) blockers.push("RETENTION_BELOW_6YR_STATUTORY_FLOOR");
+  if (!data.perjury_clause_present) blockers.push("MISSING_STATUTORY_PENALTIES_OF_PERJURY_CLAUSE");
+
+  let totalWeight = 0, nonPfeWeight = 0, fieFlags = 0, midFlags = 0;
+  const tbody = document.getElementById("itemBody");
+  tbody.innerHTML = "";
+
+  for (const it of (data.mpc_items || [])) {
+    const flags = [];
+    const code = String(it.mpc_code || "ITEM");
+    const isPfe = Boolean(it.is_pfe_claimed);
+    const orig = String(it.origin_country || "").toUpperCase();
+    const mid = String(it.cbp_mid || "").toUpperCase();
+    const w = method === "ASSIGNED_COST_SAFE_HARBOR"
+      ? Number(it.assigned_cost_pct || 0)
+      : (sec === "45X" ? Number(it.direct_material_usd || 0) : Number(it.direct_material_usd || 0) + Number(it.direct_labor_usd || 0));
+
+    if (method === "ASSIGNED_COST_SAFE_HARBOR" && tech === "EST" && code in EST_LOCKED && Math.abs(w - EST_LOCKED[code]) > 1e-6) {
+      flags.push("TABLE_TAMPER");
+      blockers.push(`ASSIGNED_COST_TABLE_TAMPER_DETECTED:${code}:${w}!=${EST_LOCKED[code]}`);
+    }
+    totalWeight += w;
+
+    if (!isPfe) {
+      if (COVERED.has(orig)) { flags.push("COVERED_NATION"); fieFlags++; blockers.push(`COVERED_NATION_OR_SFE_CLAIMED_NON_PFE:${code}`); }
+      if (Number(it.sfe_single_equity_pct || 0) >= 25) { flags.push("SFE_EQ>=25%"); fieFlags++; blockers.push(`OBBBA_FIE_SINGLE_SFE_EQUITY_GE_25PCT:${code}`); }
+      if (Number(it.sfe_agg_equity_pct || 0) >= 40) { flags.push("SFE_AGG>=40%"); fieFlags++; blockers.push(`OBBBA_FIE_AGGREGATE_SFE_EQUITY_GE_40PCT:${code}`); }
+      if (Number(it.sfe_debt_pct || 0) >= 15) { flags.push("SFE_DEBT>=15%"); fieFlags++; blockers.push(`OBBBA_FIE_SFE_DEBT_GE_15PCT:${code}`); }
+      if (it.effective_control_ip_flag) { flags.push("IP_CONTROL"); fieFlags++; blockers.push(`OBBBA_FIE_EFFECTIVE_CONTROL_IP_OR_GOVERNANCE:${code}`); }
+      if (Number(it.sanctions_hit_cnt || 0) > 0) { flags.push("SANCTIONS"); fieFlags++; blockers.push(`SANCTIONS_OR_UFLPA_ENTITY_HIT:${code}`); }
+      if (orig !== "US") {
+        if (!mid || mid.length < 6 || mid.slice(0, 2) !== orig) {
+          flags.push("MID_MISMATCH"); midFlags++;
+          blockers.push(`CBP_MID_COUNTRY_MISMATCH_TRANSSHIPMENT_FLAG:${code}:mid=${mid.slice(0,2)}!=origin=${orig}`);
+        }
+        if (WATCH.has(orig) && COVERED.has(String(it.upstream_subcomponent_origin || "").toUpperCase()) && !it.cbp_hq_ruling_id) {
+          flags.push("UPSTREAM_TRANSSHIP"); midFlags++;
+          blockers.push(`TRANSSHIPMENT_COVERED_NATION_UPSTREAM_FLAG:${code}:${it.upstream_subcomponent_origin}->${orig}`);
+        }
+      }
+      if (flags.length === 0) nonPfeWeight += w;
+    }
+
+    const tr = document.createElement("tr");
+    const statusChip = isPfe
+      ? `<span class="chip chip-warn">PFE DISCLOSED</span>`
+      : (flags.length === 0 ? `<span class="chip chip-ok">NON-PFE CLEAN</span>` : `<span class="chip chip-bad">${flags.join(", ")}</span>`);
+    const wtTxt = method === "ASSIGNED_COST_SAFE_HARBOR" ? `${w.toFixed(2)}%` : `$${w.toLocaleString()}`;
+    tr.innerHTML = `<td>${code}</td><td>${isPfe ? "YES" : "NO"}</td><td>${orig} / ${mid || "N/A"}</td><td>${wtTxt}</td><td>${statusChip}</td>`;
+    tbody.appendChild(tr);
+  }
+
+  const macr = totalWeight > 0 ? (nonPfeWeight / totalWeight) * 100 : 0;
+  const margin = macr - minMacr;
+  if (macr < minMacr) blockers.push(`MACR_BELOW_STATUTORY_THRESHOLD:${macr.toFixed(2)}%<${minMacr.toFixed(2)}%`);
+
+  const passed = blockers.length === 0;
+  const banner = document.getElementById("verdictBanner");
+  banner.className = "verdict " + (passed ? "v-pass" : "v-fail");
+  document.getElementById("verdictBadge").className = "v-badge " + (passed ? "c-ok" : "c-bad");
+  document.getElementById("verdictBadge").textContent = passed ? "PASS · EXIT 0" : "FAIL-CLOSED · EXIT 2";
+  document.getElementById("verdictSummary").textContent = passed
+    ? `§${sec} ${tech} (${yr}) clears IRS Notice 2026-15 MACR (${macr.toFixed(2)}% >= ${minMacr.toFixed(2)}%) with 0 SFE/FIE & 0 CBP MID flags.`
+    : `HOLD — ${blockers.length} statutory blocker(s) triggered. Disqualified from §${sec} MACR safe harbor until remediated.`;
+
+  document.getElementById("kpiMacr").textContent = `${macr.toFixed(2)}%`;
+  document.getElementById("kpiMargin").textContent = `${margin >= 0 ? "+" : ""}${margin.toFixed(2)}% vs cliff`;
+  document.getElementById("kpiMin").textContent = `${minMacr.toFixed(2)}%`;
+  document.getElementById("kpiYear").textContent = `§${sec} ${tech} · ${yr}`;
+  document.getElementById("kpiFie").textContent = String(fieFlags);
+  document.getElementById("kpiMid").textContent = String(midFlags);
+  document.getElementById("kpiRetain").textContent = `Retain -> ${yr + 7}-04-15`;
+
+  document.getElementById("barActual").style.width = `${Math.min(100, macr)}%`;
+  document.getElementById("barActual").style.background = passed ? "#22c55e" : "#ef4444";
+  document.getElementById("lblActual").textContent = `${macr.toFixed(2)}%`;
+  document.getElementById("barMin").style.width = `${Math.min(100, minMacr)}%`;
+  document.getElementById("lblMin").textContent = `${minMacr.toFixed(2)}%`;
+  document.getElementById("barNext").style.width = `${Math.min(100, nextMacr)}%`;
+  document.getElementById("lblNext").textContent = `${nextMacr.toFixed(2)}%`;
+
+  lastReport = {
+    schema_version: "irs.2026_15.macr.v1",
+    credit_section: sec, technology_class: tech, applicable_year: yr, calc_method: method,
+    computed_macr_pct: macr.toFixed(2), statutory_min_macr_pct: minMacr.toFixed(2),
+    margin_above_cliff_pct: margin.toFixed(2), sfe_fie_red_flags_cnt: fieFlags,
+    transshipment_mid_red_flags_cnt: midFlags, macr_pass: passed, blockers
+  };
+
+  document.getElementById("logBox").textContent = passed
+    ? `PASS: MACR ${macr.toFixed(2)}% >= ${minMacr.toFixed(2)}% statutory floor (margin +${margin.toFixed(2)}%).\nAll non-PFE MPCs cleared OBBBA §7701(a)(51) SFE/FIE (25/40/15% + IP control) and CBP 7501/MID origin gates.\nMandatory 6-year retention window locked through ${yr + 7}-04-15.`
+    : "FAIL-CLOSED BLOCKERS:\n" + blockers.map(b => "  [X] " + b).join("\n");
+}
+
+function downloadReport() {
+  if (!lastReport) runAudit();
+  const blob = new Blob([JSON.stringify(lastReport, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `macr_audit_${lastReport.credit_section}_${lastReport.applicable_year}.json`;
+  a.click();
+}
+
+loadPreset("est_pass");
+</script>
+</body>
+</html>

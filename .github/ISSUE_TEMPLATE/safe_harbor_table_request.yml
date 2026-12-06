@@ -1,0 +1,18 @@
+name: IRS Safe Harbor Table Request
+description: Request support for an additional IRS Notice 2025-08 / 2026-15 technology or §45X component table
+title: "[Table Request]: "
+labels: ["enhancement", "safe-harbor-table"]
+body:
+  - type: input
+    id: citation
+    attributes:
+      label: IRS Notice / Treasury Guidance Citation
+      placeholder: "e.g., IRS Notice 2026-15 Table 3 / Offshore Wind Nacelle"
+    validations:
+      required: true
+  - type: textarea
+    id: components
+    attributes:
+      label: Manufactured Product Component (MPC) List & Statutory Assigned Percentages
+    validations:
+      required: true

@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "macr-gate-48e-lite"
+version = "0.1.0"
+description = "OBBBA & IRS Notice 2026-15 / 2025-08 PFE MACR Safe Harbor, SFE/FIE Equity/Debt/IP Gate & CBP 7501/MID Verifier (zero dependencies)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = []
+authors = [
+  {name = "macr-gate-48e-lite Contributors"}
+]
+keywords = [
+  "irs-notice-2026-15",
+  "irs-notice-2025-08",
+  "macr",
+  "pfe",
+  "feoc",
+  "section-48e",
+  "section-45x",
+  "section-45y",
+  "clean-energy",
+  "tax-credit"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Financial and Insurance Industry",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Office/Business :: Financial :: Accounting",
+]
+
+[project.urls]
+Homepage = "https://pjrpjr.github.io/macr-gate-48e-lite/"
+Repository = "https://github.com/pjrpjr/macr-gate-48e-lite"
+Issues = "https://github.com/pjrpjr/macr-gate-48e-lite/issues"
+
+[project.scripts]
+macr-gate-48e-lite = "macr_gate_48e_lite:_cli"
+
+[tool.setuptools]
+py-modules = ["macr_gate_48e_lite"]

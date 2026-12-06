@@ -1,0 +1,56 @@
+name: B2B Enterprise Inquiry — Bilateral Perjury Co-Sign & 6-Year TSA Vault
+description: Request Supplier Perjury Officer × Independent IE/CPA dual-key Ed25519 + RFC 3161 TSA MACR dossiers for TCI underwriting & §6418 tax-credit closings ahead of 2027-01-01
+title: "[Enterprise B2B]: "
+labels: ["enterprise-inquiry", "b2b"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### MACR-Gate-48E Full Edition (IRS Notice 2026-15 Bilateral Co-Sign & 6-Year TSA Archive)
+        Built for **Tax Credit Insurance (TCI) brokers & MGA underwriters**, **clean-energy Independent Engineers (IE)**, **regional CPA firms**, **C&I solar/BESS developers (2–50 MW)**, and **§45X domestic manufacturers** facing the **2027-01-01 +5% MACR step-up cliff**.
+  - type: dropdown
+    id: buyer_role
+    attributes:
+      label: Organization Type
+      options:
+        - Tax Credit Insurance (TCI) Broker / MGA Underwriter
+        - Clean Energy Independent Engineer (IE) / Technical Advisor
+        - Regional CPA / Tax Equity Advisory Firm
+        - C&I / Community Solar or BESS Developer (2-50 MW)
+        - US §45X Domestic Component Manufacturer
+        - §6418 Tax Credit Buyer / Syndicate Bank
+    validations:
+      required: true
+  - type: input
+    id: deal_volume
+    attributes:
+      label: 2027 Project / Credit Volume in Scope
+      placeholder: "e.g., 12 C&I solar+BESS projects (85 MW total, ~$28M §48E credits) closing Q1-Q2 2027"
+    validations:
+      required: true
+  - type: checkboxes
+    id: credit_sections
+    attributes:
+      label: Applicable IRC Sections & Technologies
+      options:
+        - label: §48E / §45Y Energy Storage Technology (EST — 60% in 2027 / 65% in 2028)
+        - label: §48E / §45Y Solar & Wind (45% in 2027 / 50% in 2028)
+        - label: §45X Solar / Wind / Inverter Manufacturing (55% in 2027 / 60% in 2028)
+        - label: §45X Battery & Critical Minerals (65% in 2027 / 70% in 2028)
+  - type: dropdown
+    id: engagement_tier
+    attributes:
+      label: Preferred Engagement Model
+      options:
+        - Per-Project Closing MACR Dossier ($2,500-$6,000/project)
+        - White-Label IE / CPA / TCI Annual Workbench ($18k-$30k/yr unlimited projects)
+        - Free Pilot Test on 1 Sanitized 2027 Q1 BOM
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Target Closing Date, Safe Harbor Path & CBP Documentation Notes
+      description: Share whether you are using the Notice 2025-08 Assigned Cost % Safe Harbor or Direct Cost Path and your target TCI binder date. Do NOT post confidential EINs or customer contracts here.
+    validations:
+      required: true

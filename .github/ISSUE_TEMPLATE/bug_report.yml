@@ -1,0 +1,18 @@
+name: Bug Report
+description: Report a deterministic MACR calculation, OBBBA SFE/FIE rule, or CBP MID parsing issue
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Issue Description & Expected Behavior
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Sanitized Reproducer
+      description: Include CLI flags and a small anonymized JSON/CSV snippet (no real EINs).
+    validations:
+      required: true

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live Interactive Browser Auditor (Zero-Upload Dark Mode)
+    url: https://pjrpjr.github.io/macr-gate-48e-lite/
+    about: Test 2027-01-01 IRS Notice 2026-15 MACR thresholds, OBBBA SFE/FIE control rules & CBP MID checks locally in your browser.
